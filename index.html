@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alejandro Rocha · Portafolio</title>
+<meta name="description" content="Portafolio de Eduardo Alejandro Rocha Moreno: automatización de procesos, agentes con IA generativa, visión artificial y desarrollo web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap">
+<style>
+/* VOICE work: a portfolio a recruiter scans in under a minute, calm and exact like the CV
+   IDEA an engineer's case-study booklet: each project a printed sheet with problem, build, stack and real screenshots
+   PICTURE the real screenshots themselves, framed as browser windows, a strip of three under the name
+   COLOUR white ground, near-black ink, teal #0d7680 for links and marks, claret #990f3d only for awards; night #121212
+   TYPE Libre Franklin 800 for names and titles, Libre Franklin 400/500 for text
+   LAYOUT name and contact across the top, screenshot strip full width beneath; projects alternate text and images; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121313);--bg2:light-dark(#f4f5f4,#1b1d1d);--ink:light-dark(#151716,#eef0ef);--mid:light-dark(#4f5553,#a9afad);--line:light-dark(#dde1df,#2c302f);--acc:light-dark(#0d7680,#4fc3cc);--win:light-dark(#990f3d,#ff7aa2)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Libre Franklin",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--acc);text-underline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.2vw,36px)}
+h3{font-size:clamp(22px,2.4vw,28px)}
+p{margin:0}
+
+/* barra */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.nav b{font-weight:800}
+.nav nav{display:flex;gap:4px 18px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{color:var(--mid);text-decoration:none;font-weight:500;font-size:15px;padding:8px 0}
+.nav nav a:hover{color:var(--ink)}
+
+/* portada */
+.hero{padding:clamp(36px,6vw,72px) 0 28px}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.role{font-size:clamp(18px,2vw,21px);font-weight:500;margin-top:12px}
+.lead{color:var(--mid);max-width:62ch;margin-top:14px;font-size:17px}
+.facts{display:grid;gap:10px;border-top:3px solid var(--ink);padding-top:14px}
+.facts div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:9px;font-size:15px}
+.facts span{color:var(--mid)}
+.facts b{font-weight:600;text-align:right}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 15px "Libre Franklin",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:hover{background:var(--acc);border-color:var(--acc)}
+.btn:focus-visible,.shot:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.strip{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;margin-top:36px}
+
+/* ventanas */
+.shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg2);cursor:zoom-in;text-align:left;color:inherit;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 28px -18px rgba(0,0,0,.35)}
+.shot .bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mid);white-space:nowrap;overflow:hidden}
+.shot .bar i{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none}
+.shot .bar span{margin-left:6px;overflow:hidden;text-overflow:ellipsis}
+.shot img{width:100%;height:auto;background:#fff}
+.strip .shot img,.card .shot img{aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.shot.phone{max-width:300px;border-radius:22px;margin-inline:auto}
+.cap{font-size:13px;color:var(--mid);margin-top:8px}
+
+/* secciones */
+.band{padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--line)}
+.band.tint{background:var(--bg2)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.head p{color:var(--mid);max-width:56ch}
+
+/* experiencia */
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;padding:22px 0;border-top:3px solid var(--ink)}
+.job + .job{border-top:1px solid var(--line)}
+.job .when{color:var(--mid);font-size:15px;margin-top:6px}
+.job ul{margin:0;padding-left:18px}
+.job li{margin-bottom:6px}
+
+/* proyecto */
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);padding:clamp(32px,5vw,56px) 0;border-top:1px solid var(--line);align-items:start}
+.proj:first-of-type{border-top:3px solid var(--ink)}
+.proj.flip .txt{order:2}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.pill{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.pill.win{border-color:var(--win);color:var(--win)}
+.blk{margin-top:14px}
+.blk b{display:block;font-size:13px;font-weight:600;color:var(--acc);margin-bottom:2px}
+.blk ul{margin:4px 0 0;padding-left:18px}
+.blk li{margin-bottom:4px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.stack span{font-size:13.5px;padding:4px 10px;border-radius:5px;background:var(--bg2);border:1px solid var(--line)}
+.imgs{display:grid;gap:14px}
+.imgs .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+
+/* más proyectos */
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card h3{font-size:19px;margin-top:12px}
+.card p{color:var(--mid);font-size:15px;margin-top:6px}
+.card .stack{margin-top:10px}
+
+/* habilidades */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.skills div{border-top:3px solid var(--ink);padding-top:12px}
+.skills h3{font-size:18px;margin-bottom:8px}
+.skills p{color:var(--mid);font-size:15px}
+
+/* contacto */
+.end{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.end p{color:var(--mid);margin-top:12px;max-width:52ch}
+.mail{font-size:clamp(20px,2.6vw,28px);font-weight:800;overflow-wrap:anywhere}
+.ok{font-size:14px;color:var(--acc);min-height:22px;margin-top:6px}
+footer{padding:22px 0 34px;color:var(--mid);font-size:13px}
+
+/* visor */
+.lb{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:20px 16px;background:rgba(10,12,12,.9)}
+.lb.on{display:flex}
+.lb img{max-width:min(1200px,100%);max-height:82vh;width:auto;height:auto;border-radius:8px;background:#fff}
+.lb p{color:#e6e9e8;font-size:14px;text-align:center}
+.lb button{position:absolute;top:14px;right:16px;min-width:44px;min-height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:22px;cursor:pointer}
+
+@media (max-width:900px){
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .hero .top,.job,.proj,.end{grid-template-columns:minmax(0,1fr)}
+  .proj.flip .txt{order:0}
+  .strip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .strip .shot:first-child{grid-column:1/-1}
+}
+@media (max-width:520px){
+  .strip,.imgs .row,.more,.skills{grid-template-columns:minmax(0,1fr)}
+  .nav nav{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap"><b>Alejandro Rocha</b>
+  <nav aria-label="Secciones"><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#web">Web</a><a href="#habilidades">Habilidades</a><a href="#contacto">Contacto</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Eduardo Alejandro Rocha Moreno</h1>
+      <p class="role">Practicante de Inteligencia Artificial y RPA en H‑E‑B</p>
+      <p class="lead">Estudiante de Ingeniería en Administración de Sistemas. Desarrollo automatizaciones de procesos con Power Automate y n8n, y construyo agentes y asistentes con IA generativa para resolver problemas reales de negocios y equipos.</p>
+      <div class="acts">
+        <a class="btn main" href="#proyectos">Ver proyectos</a>
+        <button class="btn copy" type="button" data-mail="alexromo1033@gmail.com">Copiar correo</button>
+        <a class="btn" href="https://www.linkedin.com/in/alejandro-rocha-b19881300/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Alea1710" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="facts">
+      <div><span>Ahora</span><b>IA y RPA · H‑E‑B</b></div>
+      <div><span>Carrera</span><b>UMM · Noveno tetramestre</b></div>
+      <div><span>Premios</span><b>1.er lugar Feria UMM · 2 veces</b></div>
+      <div><span>Ubicación</span><b>Monterrey, N.L.</b></div>
+      <div><span>Idiomas</span><b>Español · Inglés B1</b></div>
+    </div>
+  </div>
+  <div class="strip">
+    <button class="shot" type="button" data-cap="Agente de WhatsApp: panel del negocio con una cita agendada por el agente (datos de prueba)"><span class="bar"><i></i><i></i><i></i><span>Agente de WhatsApp · panel del negocio</span></span><img src="img/bot-panel.webp" width="1400" height="871" alt="Panel del agente de WhatsApp con una conversación en la que agenda una cita"></button>
+    <button class="shot" type="button" data-cap="IA Vision: historial de eventos de somnolencia"><span class="bar"><i></i><i></i><i></i><span>IA Vision · historial</span></span><img src="img/vision-historial.webp" width="1180" height="580" alt="Historial de eventos de IA Vision"></button>
+    <button class="shot" type="button" data-cap="Revisor de tareas: flujo de n8n con Microsoft Graph y Gemini"><span class="bar"><i></i><i></i><i></i><span>n8n · Revisor de tareas</span></span><img src="img/r-revisor.webp" width="1280" height="805" alt="Flujo de n8n del revisor de tareas"></button>
+  </div>
+</div></section>
+
+<section class="band" id="experiencia"><div class="wrap">
+  <div class="head"><h2>Experiencia</h2></div>
+  <div class="job">
+    <div><h3>Practicante de Inteligencia Artificial y RPA</h3><p class="when">H‑E‑B · Monterrey · Jul 2026 – presente</p></div>
+    <ul>
+      <li>Desarrollo automatizaciones de procesos con Power Automate y Power Automate Desktop, integrando APIs y reportes de Power BI.</li>
+      <li>Integro modelos de IA generativa en flujos automatizados para clasificar y analizar información no estructurada.</li>
+      <li>Doy soporte a automatizaciones en producción, diagnosticando fallas y documentando soluciones para el equipo.</li>
+      <li>Construí herramientas internas con Claude Code y n8n para revisar, crear y liberar automatizaciones.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div><h3>Practicante de Procesos y Mejora Continua</h3><p class="when">H‑E‑B · Monterrey · Sept 2025 – Mar 2026</p></div>
+    <ul>
+      <li>Administré la base documental corporativa en SharePoint y estandaricé políticas, plantillas y procesos con distintas áreas.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band tint" id="proyectos"><div class="wrap">
+  <div class="head"><h2>Proyectos</h2><p>Proyectos propios con capturas reales. Toca una imagen para verla completa.</p></div>
+
+  <article class="proj">
+    <div class="txt">
+      <h3>IA Vision</h3>
+      <div class="meta"><span class="pill win">1.er lugar · Feria UMM dic 2024</span><span class="pill win">1.er lugar · Feria UMM mar 2025</span><span class="pill">Innovafest 2026</span></div>
+      <div class="blk"><b>Problema</b><p>Detectar a tiempo la somnolencia de operadores en planta, como los de montacargas, con una cámara y sin depender de que alguien los esté vigilando.</p></div>
+      <div class="blk"><b>Qué hace el sistema</b><ul><li>Detecta cierres oculares prolongados y cabeceos con visión artificial en tiempo real y activa una alarma junto al operador.</li><li>Registra cada evento en un dashboard para el supervisor y envía avisos por Telegram.</li><li>Monitorea equipos remotos en Raspberry Pi e incluye un laboratorio para entrenar y comparar modelos.</li></ul></div>
+      <div class="blk"><b>Mi rol</b><p>Líder del proyecto y desarrollador de la visión artificial: detección en tiempo real, optimización, pruebas y presentación ante jurados y empresas. Proyecto en equipo con Randy Mancilla, quien desarrolló el dashboard.</p></div>
+      <div class="stack"><span>Python</span><span>OpenCV</span><span>MediaPipe</span><span>YOLO</span><span>Flask</span><span>SQLite</span><span>Telegram API</span><span>Raspberry Pi</span></div>
+      <div class="acts"><a class="btn main" href="https://ia-vision-web-nine.vercel.app/index.html" target="_blank" rel="noopener">Ver sitio del proyecto</a></div>
+    </div>
+    <div class="imgs">
+      <button class="shot" type="button" data-cap="IA Vision: panel con eventos en tiempo real"><span class="bar"><i></i><i></i><i></i><span>IA Vision · panel</span></span><img src="img/vision-panel.webp" width="1180" height="508" loading="lazy" alt="Panel de IA Vision con eventos en tiempo real"></button>
+      <div class="row">
+        <button class="shot" type="button" data-cap="IA Vision: avisos reales enviados por Telegram"><span class="bar"><i></i><i></i><i></i><span>Telegram · avisos</span></span><img src="img/vision-telegram.webp" width="477" height="326" loading="lazy" alt="Avisos de IA Vision en Telegram"></button>
+        <button class="shot" type="button" data-cap="IA Vision: pieza de difusión del proyecto"><span class="bar"><i></i><i></i><i></i><span>Difusión</span></span><img src="img/vision-alerta.webp" width="900" height="1125" loading="lazy" alt="Pieza de difusión de IA Vision"></button>
+      </div>
+    </div>
+  </article>
+
+  <article class="proj flip">
+    <div class="txt">
+      <h3>Agente de WhatsApp con IA para punto de venta</h3>
+      <div class="meta"><span class="pill">2026</span><span class="pill">Integrado a un sistema de punto de venta</span></div>
+      <div class="blk"><b>Problema</b><p>Un negocio de servicios contesta a mano los mensajes de WhatsApp para agendar citas, dar precios y tomar pedidos.</p></div>
+      <div class="blk"><b>Qué construí</b><ul><li>Un agente que agenda, cambia y cancela citas, toma pedidos y consulta el inventario del punto de venta mediante tool calling.</li><li>Cadena de LLMs con respaldo automático y transcripción de notas de voz con Whisper.</li><li>Validaciones contra alucinaciones (folios o citas inventadas) y una evaluación automatizada con conversaciones reales.</li><li>Panel para el dueño: chats, citas, pedidos e inventario, con opción de contestar en persona.</li></ul></div>
+      <div class="stack"><span>Node.js</span><span>Express</span><span>Groq API (GPT‑OSS, Qwen)</span><span>Gemini API</span><span>Whisper</span><span>Evolution API</span><span>Webhooks</span><span>PHP</span><span>MariaDB</span></div>
+    </div>
+    <div class="imgs">
+      <button class="shot" type="button" data-cap="Agente de WhatsApp: el agente agenda una cita y confirma con folio (datos de prueba)"><span class="bar"><i></i><i></i><i></i><span>Panel del negocio · chats</span></span><img src="img/bot-panel.webp" width="1400" height="871" loading="lazy" alt="Conversación en la que el agente agenda una cita de corte de cabello"></button>
+      <p class="cap">Captura real del panel con datos de prueba.</p>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="txt">
+      <h3>Asistente financiero con IA</h3>
+      <div class="meta"><span class="pill">2026</span><span class="pill">En uso</span></div>
+      <div class="blk"><b>Problema</b><p>Llevar gastos y presupuestos en una hoja de cálculo es tedioso y casi nadie lo mantiene.</p></div>
+      <div class="blk"><b>Qué construí</b><ul><li>Un asistente web y de Telegram al que le escribes normal ("gasté 250 en comida") o le mandas la foto de un ticket.</li><li>Claude API interpreta el mensaje con tool calling y Pydantic valida la acción; los totales y proyecciones los calcula el código, no la IA.</li><li>Lectura de tickets con OCR y respaldo con reglas locales si la API falla.</li></ul></div>
+      <div class="stack"><span>Python</span><span>FastAPI</span><span>Claude API</span><span>Pydantic</span><span>RapidOCR</span><span>Supabase</span><span>PostgreSQL</span><span>Vercel</span><span>Telegram API</span></div>
+    </div>
+    <div class="imgs">
+      <button class="shot phone" type="button" data-cap="Asistente financiero: saldo, presupuesto y gastos por categoría (cuenta de prueba)"><span class="bar"><i></i><i></i><i></i><span>App web</span></span><img src="img/gastos-app.webp" width="540" height="1170" loading="lazy" alt="App web del asistente financiero con saldo y presupuesto"></button>
+      <p class="cap" style="text-align:center">Captura real de la app web con una cuenta de prueba.</p>
+    </div>
+  </article>
+
+  <article class="proj flip">
+    <div class="txt">
+      <h3>Automatizaciones con n8n e IA generativa</h3>
+      <div class="meta"><span class="pill">2026</span><span class="pill">n8n en servidor propio</span></div>
+      <div class="blk"><b>Revisor de tareas para docentes</b><p>Entra a Microsoft Teams con Microsoft Graph API, lee el PDF de cada alumno, lo califica con la rúbrica del profesor usando Gemini y deja comentario y puntos en borrador. El profesor revisa y entrega. Incluye instalador de un clic y manual para usuarios no técnicos.</p></div>
+      <div class="blk"><b>Buscador de vacantes con IA</b><p>Pipeline programado que hace web scraping en LinkedIn, OCC y Computrabajo, filtra con reglas, evalúa las mejores vacantes con Gemini y manda un resumen por Telegram.</p></div>
+      <div class="stack"><span>n8n</span><span>Gemini API</span><span>Microsoft Graph API</span><span>Telegram API</span><span>Web scraping</span><span>JavaScript</span></div>
+    </div>
+    <div class="imgs">
+      <button class="shot" type="button" data-cap="Revisor de tareas: flujo de n8n con nodos de Teams (Microsoft Graph) y Gemini"><span class="bar"><i></i><i></i><i></i><span>n8n · Revisor de tareas (Teams + Gemini)</span></span><img src="img/r-revisor.webp" width="1280" height="805" loading="lazy" alt="Flujo de n8n del revisor de tareas"></button>
+      <p class="cap">Captura real del flujo en n8n.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="band" id="web"><div class="wrap">
+  <div class="head"><h2>Desarrollo web</h2><p>Sitios en línea que diseñé y desarrollé para negocios reales.</p></div>
+  <div class="more">
+    <div class="card"><button class="shot" type="button" data-cap="CompyPack: sitio corporativo de empaque flexible"><span class="bar"><i></i><i></i><i></i><span>compypack.com</span></span><img src="img/web-compypack.webp" width="1440" height="900" loading="lazy" alt="Portada del sitio de CompyPack"></button><h3>CompyPack</h3><p>Sitio corporativo para una empresa de empaque flexible con operación en México y USA: catálogo de productos, certificaciones y formulario de cotización protegido con reCAPTCHA.</p><div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive</span></div><p class="blk"><a href="https://compypack.com/" target="_blank" rel="noopener">Visitar compypack.com</a></p></div>
+    <div class="card"><button class="shot" type="button" data-cap="Iconic Caps: tienda en línea de gorras en Monterrey"><span class="bar"><i></i><i></i><i></i><span>iconiccapsmty.myshopify.com</span></span><img src="img/web-iconic.webp" width="1440" height="900" loading="lazy" alt="Portada de la tienda Iconic Caps"></button><h3>Iconic Caps</h3><p>Tienda en línea de gorras en Monterrey sobre Shopify, con tema personalizado en Liquid, catálogo, sucursal y contacto directo por WhatsApp.</p><div class="stack"><span>Shopify</span><span>Liquid</span><span>HTML</span><span>CSS</span></div><p class="blk"><a href="https://iconiccapsmty.myshopify.com/" target="_blank" rel="noopener">Visitar la tienda</a></p></div>
+  </div>
+</div></section>
+
+<section class="band tint" id="habilidades"><div class="wrap">
+  <div class="head"><h2>Habilidades</h2></div>
+  <div class="skills">
+    <div><h3>IA generativa</h3><p>Claude API, Gemini API, Groq (GPT‑OSS, Qwen), Whisper, tool calling, prompt engineering, Claude Code</p></div>
+    <div><h3>Automatización</h3><p>Power Automate, Power Automate Desktop, n8n (self‑hosted), APIs REST, webhooks, web scraping</p></div>
+    <div><h3>Desarrollo y datos</h3><p>Python, Node.js, FastAPI, Flask, SQL (PostgreSQL, SQLite, MariaDB), Supabase, HTML, CSS, JavaScript, Shopify, Excel, Power BI, Git</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="contacto"><div class="wrap end">
+  <div>
+    <h2>Contacto</h2>
+    <p>Si te interesa platicar sobre alguno de estos proyectos o sobre una vacante, escríbeme.</p>
+  </div>
+  <div>
+    <p class="mail">alexromo1033@gmail.com</p>
+    <p class="cap">linkedin.com/in/alejandro-rocha-b19881300</p>
+    <div class="acts"><button class="btn main copy" type="button" data-mail="alexromo1033@gmail.com">Copiar correo</button><a class="btn" href="https://www.linkedin.com/in/alejandro-rocha-b19881300/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Alea1710" target="_blank" rel="noopener">GitHub</a></div>
+    <p class="ok" id="ok" aria-live="polite"></p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Eduardo Alejandro Rocha Moreno · Monterrey, Nuevo León · Las capturas usan datos de prueba o ficticios.</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button type="button" id="lbX" aria-label="Cerrar">×</button><img id="lbImg" alt=""><p id="lbCap"></p></div>
+
+<script>
+{
+  const lb = document.getElementById('lb'), im = document.getElementById('lbImg'), cap = document.getElementById('lbCap'), x = document.getElementById('lbX');
+  let back = null;
+  const close = () => { lb.classList.remove('on'); im.removeAttribute('src'); if (back) back.focus(); };
+  document.querySelectorAll('.shot').forEach(b => b.addEventListener('click', () => {
+    const i = b.querySelector('img');
+    im.src = i.getAttribute('src'); im.alt = i.alt; cap.textContent = b.dataset.cap || i.alt;
+    back = b; lb.classList.add('on'); x.focus();
+  }));
+  x.addEventListener('click', close);
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('on')) close(); });
+
+  const ok = document.getElementById('ok');
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+    const m = b.dataset.mail;
+    try { await navigator.clipboard.writeText(m); ok.textContent = 'Correo copiado: ' + m; }
+    catch (e) { ok.textContent = 'Escríbeme a ' + m; }
+    const t = b.textContent; b.textContent = 'Copiado'; setTimeout(() => { b.textContent = t; }, 1600);
+  }));
+}
+</script>
+</body>
+</html>
